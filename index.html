@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Marketplace | Investment Deck</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        
+        :root {
+            --bg-deep: #020408;
+            --accent-blue: #3b82f6;
+            --accent-green: #10b981;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-deep);
+            color: #ffffff;
+            scroll-behavior: smooth;
+        }
+
+        .glass-panel {
+            background: rgba(13, 17, 23, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+        }
+
+        .mode-active-blue {
+            background: var(--accent-blue);
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.4);
+            color: white !important;
+        }
+
+        .mode-active-green {
+            background: var(--accent-green);
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
+            color: white !important;
+        }
+
+        .gradient-text {
+            background: linear-gradient(to right, #fff, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .roadmap-line::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, #3b82f6, transparent);
+            transform: translateX(-50%);
+        }
+
+        .stat-card {
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: scale(1.02);
+        }
+
+        .chart-bar {
+            transition: height 1s ease-out;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .contact-pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(59, 130, 246, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 p-4 md:p-6">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 glass-panel py-3 px-6 md:px-8">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
+                    <i class="fas fa-brain text-white text-xl"></i>
+                </div>
+                <span class="font-extrabold text-xl tracking-tighter">AI MARKETPLACE</span>
+            </div>
+
+            <div class="flex bg-white/5 p-1 rounded-2xl border border-white/10 w-full md:w-auto">
+                <button id="btn-investor" onclick="switchMode('investor')" class="flex-1 md:flex-none px-8 py-2.5 rounded-xl text-xs font-bold uppercase tracking-widest transition-all mode-active-blue">
+                    Инвестору
+                </button>
+                <button id="btn-seller" onclick="switchMode('seller')" class="flex-1 md:flex-none px-8 py-2.5 rounded-xl text-xs font-bold uppercase tracking-widest transition-all text-gray-500">
+                    Селлеру
+                </button>
+            </div>
+
+            <a href="https://t.me/bell01230" target="_blank" class="hidden md:flex items-center gap-2 text-sm font-bold bg-white/10 border border-white/10 px-6 py-2.5 rounded-full hover:bg-white hover:text-black transition group">
+                <i class="fab fa-telegram group-hover:scale-110 transition"></i>
+                @bell01230
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="pt-40 pb-20 px-4 md:px-6 max-w-7xl mx-auto">
+        
+        <!-- Hero -->
+        <section class="text-center mb-24 fade-in">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-bold uppercase tracking-widest mb-6">
+                <span class="relative flex h-2 w-2">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
+                </span>
+                Revolutionizing Marketplace Liquidity
+            </div>
+            <h1 id="main-title" class="text-4xl md:text-7xl font-extrabold mb-8 gradient-text leading-tight">
+                Интеллектуальное управление <br>капиталом в E-commerce
+            </h1>
+            <p id="main-desc" class="text-gray-400 text-lg md:text-xl max-w-3xl mx-auto mb-10 leading-relaxed">
+                Мы используем нейронные сети для выкупа и реализации складских остатков. Решаем проблему ликвидности для селлеров и генерируем сверхприбыль для инвесторов.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <button id="cta-main" onclick="window.open('https://t.me/bell01230')" class="bg-blue-600 px-10 py-4 rounded-2xl font-bold text-lg hover:shadow-[0_0_25px_rgba(59,130,246,0.5)] transition flex items-center justify-center gap-3">
+                    Получить Pitch Deck
+                    <i class="fas fa-arrow-right text-sm"></i>
+                </button>
+                <div class="flex items-center justify-center gap-3 px-6 py-4 text-gray-400">
+                    <i class="fab fa-telegram text-2xl text-blue-400"></i>
+                    <span class="font-bold">@bell01230</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Investor Content -->
+        <div id="content-investor" class="fade-in space-y-32">
+            
+            <!-- Market Stats -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div class="glass-panel p-6 text-center stat-card border-blue-500/10">
+                    <div class="text-3xl font-black text-blue-500 mb-1">$4.2B</div>
+                    <div class="text-gray-500 text-xs uppercase font-bold">Объем рынка неликвида</div>
+                </div>
+                <div class="glass-panel p-6 text-center stat-card border-blue-500/10">
+                    <div class="text-3xl font-black text-blue-500 mb-1">32%</div>
+                    <div class="text-gray-500 text-xs uppercase font-bold">Целевая доходность (IRR)</div>
+                </div>
+                <div class="glass-panel p-6 text-center stat-card border-blue-500/10">
+                    <div class="text-3xl font-black text-blue-500 mb-1">94%</div>
+                    <div class="text-gray-500 text-xs uppercase font-bold">Точность предикта ИИ</div>
+                </div>
+                <div class="glass-panel p-6 text-center stat-card border-blue-500/10">
+                    <div class="text-3xl font-black text-blue-500 mb-1">x10</div>
+                    <div class="text-gray-500 text-xs uppercase font-bold">Потенциал масштабирования</div>
+                </div>
+            </div>
+
+            <!-- Financial Projection Chart (Mockup) -->
+            <div class="glass-panel p-8 md:p-12">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-12 gap-6">
+                    <div>
+                        <h2 class="text-3xl font-bold mb-2">Прогноз роста GMV</h2>
+                        <p class="text-gray-500">Миллионы долларов США (Прогноз на 24 месяца)</p>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="flex items-center gap-2"><span class="w-3 h-3 bg-blue-600 rounded-full"></span> <span class="text-sm">Консервативный</span></div>
+                        <div class="flex items-center gap-2"><span class="w-3 h-3 bg-blue-400 rounded-full"></span> <span class="text-sm">Оптимистичный</span></div>
+                    </div>
+                </div>
+                <div class="h-64 flex items-end gap-2 md:gap-4 border-b border-white/10 pb-2">
+                    <div class="flex-1 bg-blue-600/20 rounded-t-lg h-[20%] relative group">
+                        <div class="absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition text-xs font-bold">$1.2M</div>
+                    </div>
+                    <div class="flex-1 bg-blue-600/30 rounded-t-lg h-[35%]"></div>
+                    <div class="flex-1 bg-blue-600/50 rounded-t-lg h-[50%]"></div>
+                    <div class="flex-1 bg-blue-600/70 rounded-t-lg h-[70%]"></div>
+                    <div class="flex-1 bg-blue-600/90 rounded-t-lg h-[85%]"></div>
+                    <div class="flex-1 bg-blue-600 rounded-t-lg h-full"></div>
+                </div>
+                <div class="flex justify-between mt-4 text-[10px] uppercase font-bold text-gray-500 tracking-widest">
+                    <span>Q1 2026</span>
+                    <span>Q2 2026</span>
+                    <span>Q3 2026</span>
+                    <span>Q4 2026</span>
+                    <span>Q1 2027</span>
+                    <span>Q2 2027</span>
+                </div>
+            </div>
+
+            <!-- Roadmap -->
+            <section class="relative">
+                <h2 class="text-4xl font-bold text-center mb-20 tracking-tight">Дорожная карта развития</h2>
+                <div class="roadmap-line absolute hidden md:block"></div>
+                
+                <div class="space-y-12">
+                    <div class="flex flex-col md:flex-row gap-8 items-center">
+                        <div class="md:w-1/2 md:text-right">
+                            <div class="text-blue-500 font-black text-xl mb-2">Q2 2026</div>
+                            <h3 class="text-2xl font-bold mb-4">Beta-запуск V2.0</h3>
+                            <p class="text-gray-400">Интеграция с крупнейшими фулфилментами страны. Автоматизация логистического плеча.</p>
+                        </div>
+                        <div class="w-10 h-10 rounded-full bg-blue-600 border-4 border-black z-10 hidden md:flex items-center justify-center"><i class="fas fa-check text-[10px]"></i></div>
+                        <div class="md:w-1/2"></div>
+                    </div>
+
+                    <div class="flex flex-col md:flex-row-reverse gap-8 items-center">
+                        <div class="md:w-1/2">
+                            <div class="text-blue-500 font-black text-xl mb-2">Q4 2026</div>
+                            <h3 class="text-2xl font-bold mb-4">Масштабирование капитала</h3>
+                            <p class="text-gray-400">Запуск инвестиционного пула на $50M. Выход на рынки СНГ (Казахстан, Узбекистан).</p>
+                        </div>
+                        <div class="w-10 h-10 rounded-full bg-gray-800 border-4 border-black z-10 hidden md:flex items-center justify-center"></div>
+                        <div class="md:w-1/2"></div>
+                    </div>
+
+                    <div class="flex flex-col md:flex-row gap-8 items-center">
+                        <div class="md:w-1/2 md:text-right">
+                            <div class="text-blue-500 font-black text-xl mb-2">Q2 2027</div>
+                            <h3 class="text-2xl font-bold mb-4">Global Expansion</h3>
+                            <p class="text-gray-400">Локализация AI-движка для Amazon и Noon. Начало работы на рынках MENA.</p>
+                        </div>
+                        <div class="w-10 h-10 rounded-full bg-gray-800 border-4 border-black z-10 hidden md:flex items-center justify-center"></div>
+                        <div class="md:w-1/2"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Seller Content -->
+        <div id="content-seller" class="hidden fade-in space-y-32">
+            
+            <!-- Loss Calculator (Visual) -->
+            <div class="glass-panel p-10 flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2">
+                    <h2 class="text-3xl font-bold mb-6">Калькулятор «Цены ожидания»</h2>
+                    <p class="text-gray-400 mb-8 leading-relaxed">Каждый месяц, пока товар лежит на складе, вы теряете не только на хранении, но и на инфляции, упущенной выгоде и падении рейтинга.</p>
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex justify-between text-sm mb-2"><span>Сумма заморозки</span><span class="text-emerald-400 font-bold">1 000 000 ₽</span></div>
+                            <div class="w-full h-2 bg-white/5 rounded-full"><div class="w-3/4 h-full bg-emerald-500 rounded-full"></div></div>
+                        </div>
+                        <div class="p-4 bg-red-500/10 border border-red-500/20 rounded-xl">
+                            <div class="text-red-400 text-xs font-bold uppercase mb-1">Убыток за 3 месяца:</div>
+                            <div class="text-2xl font-black">- 340 000 ₽</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-1/2 grid grid-cols-2 gap-4">
+                    <div class="p-6 bg-white/5 rounded-2xl border border-white/5">
+                        <i class="fas fa-warehouse text-emerald-500 mb-4"></i>
+                        <div class="text-xs text-gray-500 uppercase font-bold">Хранение</div>
+                        <div class="text-lg font-bold">До 15% / мес</div>
+                    </div>
+                    <div class="p-6 bg-white/5 rounded-2xl border border-white/5">
+                        <i class="fas fa-chart-line-down text-emerald-500 mb-4"></i>
+                        <div class="text-xs text-gray-500 uppercase font-bold">Уценка</div>
+                        <div class="text-lg font-bold">От 20%</div>
+                    </div>
+                    <div class="p-6 bg-white/5 rounded-2xl border border-white/5">
+                        <i class="fas fa-hand-holding-usd text-emerald-500 mb-4"></i>
+                        <div class="text-xs text-gray-500 uppercase font-bold">Упущенная выгода</div>
+                        <div class="text-lg font-bold">Бесценно</div>
+                    </div>
+                    <div class="p-6 bg-white/5 rounded-2xl border border-white/5">
+                        <i class="fas fa-ban text-emerald-500 mb-4"></i>
+                        <div class="text-xs text-gray-500 uppercase font-bold">Блокировка лимитов</div>
+                        <div class="text-lg font-bold">100% риск</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Comparison Table -->
+            <section>
+                <h2 class="text-3xl font-bold text-center mb-12">Как изменится ваш бизнес</h2>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-white/10">
+                                <th class="p-6 text-gray-500 text-xs uppercase">Параметр</th>
+                                <th class="p-6 text-red-400 text-xs uppercase">Обычный сток</th>
+                                <th class="p-6 text-emerald-400 text-xs uppercase">С AI Marketplace</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-sm">
+                            <tr class="border-b border-white/5 hover:bg-white/[0.02] transition">
+                                <td class="p-6 font-bold">Оборачиваемость капитала</td>
+                                <td class="p-6 text-gray-400">90-120 дней</td>
+                                <td class="p-6 text-white font-bold">2-5 дней</td>
+                            </tr>
+                            <tr class="border-b border-white/5 hover:bg-white/[0.02] transition">
+                                <td class="p-6 font-bold">Работа с неликвидом</td>
+                                <td class="p-6 text-gray-400">Ручные скидки до 70%</td>
+                                <td class="p-6 text-white font-bold">Автоматический выкуп ИИ</td>
+                            </tr>
+                            <tr class="border-b border-white/5 hover:bg-white/[0.02] transition">
+                                <td class="p-6 font-bold">Риск OOS (Out of Stock)</td>
+                                <td class="p-6 text-gray-400">Высокий (деньги в «хвостах»)</td>
+                                <td class="p-6 text-white font-bold">Нулевой (капитал всегда в обороте)</td>
+                            </tr>
+                            <tr class="hover:bg-white/[0.02] transition">
+                                <td class="p-6 font-bold">Юнит-экономика</td>
+                                <td class="p-6 text-gray-400">Падает из-за хранения</td>
+                                <td class="p-6 text-white font-bold">Прогнозируемая и стабильная</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+        <!-- Contact Section -->
+        <section class="mt-40 glass-panel p-8 md:p-16 relative overflow-hidden">
+            <div class="absolute -right-20 -top-20 w-64 h-64 bg-blue-600/10 rounded-full blur-3xl"></div>
+            <div class="relative z-10 flex flex-col md:flex-row justify-between items-center gap-12">
+                <div class="md:w-2/3 text-center md:text-left">
+                    <h2 class="text-4xl font-bold mb-6">Готовы к кратному росту?</h2>
+                    <p class="text-gray-400 text-lg mb-8">Напишите нам прямо сейчас, чтобы получить персональный расчет ликвидности вашего портфеля или обсудить условия входа в инвестиционный раунд.</p>
+                    <div class="flex flex-wrap justify-center md:justify-start gap-6">
+                        <div class="flex items-center gap-4 group">
+                            <div class="w-12 h-12 bg-white/5 rounded-full flex items-center justify-center border border-white/10 group-hover:border-blue-500/50 transition">
+                                <i class="fab fa-telegram text-xl text-blue-400"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs text-gray-500 uppercase font-bold">Telegram</div>
+                                <div class="font-bold text-lg">@bell01230</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 group">
+                            <div class="w-12 h-12 bg-white/5 rounded-full flex items-center justify-center border border-white/10 group-hover:border-blue-500/50 transition">
+                                <i class="fas fa-envelope text-xl text-blue-400"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs text-gray-500 uppercase font-bold">Email</div>
+                                <div class="font-bold text-lg">invest@aimarket.ai</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-1/3 flex justify-center">
+                    <a href="https://t.me/bell01230" target="_blank" class="w-48 h-48 bg-blue-600 rounded-full flex flex-col items-center justify-center contact-pulse hover:scale-105 transition-transform duration-500 cursor-pointer group">
+                        <i class="fab fa-telegram-plane text-5xl mb-2"></i>
+                        <span class="font-black text-sm uppercase tracking-tighter">Написать</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="py-12 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="flex items-center gap-3">
+                <i class="fas fa-brain text-blue-500 text-xl"></i>
+                <span class="font-bold tracking-tight">AI MARKETPLACE</span>
+            </div>
+            <div class="flex gap-8 text-xs font-bold text-gray-500 uppercase tracking-widest">
+                <a href="#" class="hover:text-white transition">Privacy</a>
+                <a href="#" class="hover:text-white transition">Terms</a>
+                <a href="#" class="hover:text-white transition">Security</a>
+            </div>
+            <div class="text-gray-600 text-xs">
+                © 2026 AI Marketplace Ecosystem. Founder: <a href="https://t.me/bell01230" class="text-blue-500">@bell01230</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function switchMode(mode) {
+            const btnInv = document.getElementById('btn-investor');
+            const btnSel = document.getElementById('btn-seller');
+            const contInv = document.getElementById('content-investor');
+            const contSel = document.getElementById('content-seller');
+            
+            const title = document.getElementById('main-title');
+            const desc = document.getElementById('main-desc');
+            const cta = document.getElementById('cta-main');
+
+            if (mode === 'investor') {
+                btnInv.className = "flex-1 md:flex-none px-8 py-2.5 rounded-xl text-xs font-bold uppercase tracking-widest transition-all mode-active-blue";
+                btnSel.className = "flex-1 md:flex-none px-8 py-2.5 rounded-xl text-xs font-bold uppercase tracking-widest transition-all text-gray-500";
+                
+                contInv.classList.remove('hidden');
+                contSel.classList.add('hidden');
+
+                title.innerHTML = "Интеллектуальное управление <br>капиталом в E-commerce";
+                title.style.backgroundImage = "linear-gradient(to right, #fff, #3b82f6)";
+                desc.innerText = "Мы используем нейронные сети для выкупа и реализации складских остатков. Решаем проблему ликвидности для селлеров и генерируем сверхприбыль для инвесторов.";
+                cta.className = "bg-blue-600 px-10 py-4 rounded-2xl font-bold text-lg hover:shadow-[0_0_25px_rgba(59,130,246,0.5)] transition flex items-center justify-center gap-3";
+                cta.innerHTML = 'Получить Pitch Deck <i class="fas fa-arrow-right text-sm"></i>';
+            } else {
+                btnSel.className = "flex-1 md:flex-none px-8 py-2.5 rounded-xl text-xs font-bold uppercase tracking-widest transition-all mode-active-green";
+                btnInv.className = "flex-1 md:flex-none px-8 py-2.5 rounded-xl text-xs font-bold uppercase tracking-widest transition-all text-gray-500";
+                
+                contSel.classList.remove('hidden');
+                contInv.classList.add('hidden');
+
+                title.innerHTML = "Разморозьте капитал <br>за 48 часов";
+                title.style.backgroundImage = "linear-gradient(to right, #fff, #10b981)";
+                desc.innerText = "Ваш неликвид — это ваши деньги, которые работают на конкурентов. Мы выкупаем складские остатки по честной цене с помощью AI-оценки.";
+                cta.className = "bg-emerald-600 px-10 py-4 rounded-2xl font-bold text-lg hover:shadow-[0_0_25px_rgba(16,185,129,0.5)] transition flex items-center justify-center gap-3";
+                cta.innerHTML = 'Оценить мой сток <i class="fas fa-calculator text-sm"></i>';
+            }
+            
+            // Re-trigger animations
+            const activeContent = mode === 'investor' ? contInv : contSel;
+            activeContent.style.animation = 'none';
+            activeContent.offsetHeight; /* trigger reflow */
+            activeContent.style.animation = null;
+        }
+    </script>
+</body>
+</html>
